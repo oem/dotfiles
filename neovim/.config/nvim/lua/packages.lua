@@ -1,6 +1,7 @@
 -- Package Manager
 -- Bootstrapping
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
+local launch_dir = vim.uv.cwd()
 if not vim.loop.fs_stat(lazypath) then
 	vim.fn.system({
 		"git",
@@ -41,6 +42,13 @@ require("lazy").setup({
 				"<leader>b",
 				function()
 					require("snacks").picker.buffers()
+				end,
+				desc = "buffers",
+			},
+			{
+				"<leader>w",
+				function()
+					require("snacks").picker.lines()
 				end,
 				desc = "buffers",
 			},
@@ -198,6 +206,27 @@ require("lazy").setup({
 					-- These options will be passed to conform.format()
 					timeout_ms = 500,
 					lsp_format = "never",
+				},
+				formatters = {
+					biome = {
+						condition = function(_, ctx)
+							return vim.fs.root(ctx.dirname, { "biome.json", "biome.jsonc" }) ~= nil
+						end,
+					},
+					["clang-format"] = {
+						condition = function(_, ctx)
+							return vim.fs.find({ ".clang-format", "_clang-format" }, {
+								path = ctx.dirname,
+								upward = true,
+								stop = vim.fs.dirname(launch_dir),
+							})[1] ~= nil
+						end,
+					},
+					["biome-organize-imports"] = {
+						condition = function(_, ctx)
+							return vim.fs.root(ctx.dirname, { "biome.json", "biome.jsonc" }) ~= nil
+						end,
+					},
 				},
 			})
 		end,
