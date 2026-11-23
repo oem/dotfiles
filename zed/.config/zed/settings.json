@@ -139,6 +139,9 @@
 		}
 	},
 	"lsp": {
+		"clangd": {
+			"binary": { "arguments": ["--fallback-style=none"] }
+		},
 		"biome": {
 			"settings": {
 				"require_config_file": false
