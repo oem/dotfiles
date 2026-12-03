@@ -7,7 +7,12 @@
 // custom settings, run the `open default settings` command
 // from the command palette or from `Zed` application menu.
 {
-	"cli_default_open_behavior": "existing_window",
+	"agent_servers": {
+  "claude-acp": {
+   "type": "registry"
+  }
+ },
+ "cli_default_open_behavior": "existing_window",
 	"fullscreen_mode": "simple",
 	"icon_theme": "Zed (Default)",
 	"project_panel": {
